@@ -1,0 +1,9 @@
+.about-page {
+  min-height: 100vh;
+
+  background: var(--bg-main);
+
+  color: var(--text-main);
+
+  padding: 80px 0;
+}

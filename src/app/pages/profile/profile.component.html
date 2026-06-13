@@ -1,0 +1,109 @@
+<app-header></app-header>
+
+<section class="profile-page">
+
+    <div class="profile-card">
+
+        <div class="avatar">
+
+            {{
+                authService.currentUser?.username
+                    ?.charAt(0)
+            }}
+
+        </div>
+
+        <h1>
+            {{ authService.currentUser?.username }}
+        </h1>
+
+        <p>
+            {{ authService.currentUser?.email }}
+        </p>
+
+        <button (click)="logout()">
+            Выйти
+        </button>
+
+    </div>
+
+</section>
+
+<section class="favorites-block">
+
+    <div class="favorites-container">
+
+        <h2>
+            Избранные фильмы
+        </h2>
+
+        <div class="favorites-grid">
+
+            <div class="favorite-card"
+                *ngFor="
+                    let movie
+                    of favoriteMovies
+                ">
+
+                <img [src]="movie.image"
+                    [alt]="movie.title">
+
+                <h3>
+                    {{ movie.title }}
+                </h3>
+
+                <p>
+                    {{ movie.genre }}
+                </p>
+
+                <a [routerLink]="[
+                        '/movie',
+                        movie.id
+                    ]"
+                    class="details-btn">
+                    Подробнее
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<div class="my-reviews-block">
+
+    <h2>
+        Мои отзывы
+    </h2>
+
+    <div class="reviews-list">
+
+        <div class="review-card"
+            *ngFor="let review of myReviews">
+
+            <div class="review-top">
+
+                <span>
+                    Оценка:
+                    {{ review.rating }}/10
+                </span>
+
+                <small>
+                    {{ review.createdAt }}
+                </small>
+
+            </div>
+
+            <p>
+                {{ review.text }}
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<app-footer></app-footer>

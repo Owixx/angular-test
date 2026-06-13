@@ -1,0 +1,30 @@
+<div class="movies-grid">
+
+    <div class="movie-card"
+        *ngFor="let movie of movies">
+
+        <img [src]="movie.image"
+            [alt]="movie.title">
+
+        <div class="movie-info">
+
+            <h3>
+                {{ movie.title }}
+            </h3>
+
+            <p>
+                {{ movie.genre }}
+                •
+                {{ movie.year }}
+            </p>
+
+            <a [routerLink]="['/movie', movie.id]"
+                class="details-btn">
+                Подробнее
+            </a>
+
+        </div>
+
+    </div>
+
+</div>

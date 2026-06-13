@@ -1,0 +1,246 @@
+.profile-page {
+  min-height: 80vh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.profile-card {
+  width: 420px;
+
+  background: #1c1c1c;
+
+  padding: 40px;
+
+  text-align: center;
+
+  border: 1px solid #262626;
+}
+
+.avatar {
+  width: 100px;
+  height: 100px;
+
+  background: #e50914;
+
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin: 0 auto 24px;
+
+  font-size: 42px;
+  font-weight: bold;
+}
+
+.profile-card h1 {
+  margin-bottom: 12px;
+}
+
+.profile-card p {
+  color: #b3b3b3;
+
+  margin-bottom: 28px;
+}
+
+.profile-card button {
+  width: 100%;
+
+  padding: 14px;
+
+  background: #e50914;
+
+  color: white;
+
+  cursor: pointer;
+}
+
+.favorites-block {
+  margin-top: 60px;
+
+  padding: 40px 0;
+}
+
+.favorites-block h2 {
+  font-size: 32px;
+
+  margin-bottom: 30px;
+}
+
+.favorites-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(auto-fill, 180px);
+
+  gap: 24px;
+}
+
+.favorite-card {
+  transition: 0.2s ease;
+}
+
+.favorite-card:hover {
+  transform: translateY(-4px);
+}
+
+.favorite-card img {
+  width: 180px;
+
+  height: 260px;
+
+  object-fit: cover;
+
+  border-radius: 14px;
+}
+
+.favorite-card h3 {
+  margin-top: 12px;
+
+  font-size: 18px;
+}
+
+.favorite-card p {
+  color: #999;
+
+  margin-top: 4px;
+}
+
+.favorites-block {
+    padding: 60px 20px;
+}
+
+.favorites-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.favorites-container h2 {
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 36px;
+}
+
+.favorites-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 30px;
+}
+
+.favorite-card {
+    background: #181818;
+
+    border-radius: 16px;
+
+    overflow: hidden;
+
+    border: 1px solid #2a2a2a;
+
+    transition: 0.3s ease;
+
+    display: flex;
+
+    flex-direction: column;
+}
+
+.favorite-card:hover {
+    transform: translateY(-5px);
+
+    border-color: #e50914;
+}
+
+.favorite-card img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+}
+
+.favorite-card h3 {
+    font-size: 22px;
+    margin: 20px 20px 10px;
+}
+
+.favorite-card p {
+    color: #b3b3b3;
+    margin: 0 20px 20px;
+}
+
+.details-btn {
+    margin: auto 20px 20px;
+
+    background: #e50914;
+
+    color: white;
+
+    text-decoration: none;
+
+    text-align: center;
+
+    padding: 12px;
+
+    border-radius: 10px;
+
+    font-weight: 600;
+
+    transition: 0.2s ease;
+}
+
+.details-btn:hover {
+    background: #ff1f2d;
+}
+
+.my-reviews-block {
+
+    max-width: 1000px;
+
+    margin: 60px auto;
+
+    padding: 0 20px;
+}
+
+.my-reviews-block h2 {
+
+    color: black;
+
+    margin-bottom: 30px;
+
+    text-align: center;
+}
+
+.reviews-list {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 20px;
+}
+
+.review-card {
+
+    background: white;
+
+    color: black;
+
+    padding: 20px;
+}
+
+.review-top {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    margin-bottom: 12px;
+}
+
+.review-card p {
+
+    color: black;
+}

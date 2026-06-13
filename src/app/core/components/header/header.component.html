@@ -1,0 +1,52 @@
+<header class="header">
+
+    <div
+        class="container header-content">
+
+        <div class="logo"
+            routerLink="/">
+
+            MOVIEPICKER
+
+        </div>
+
+        <nav class="nav">
+
+            <a routerLink="/">
+                Главная
+            </a>
+
+            <a routerLink="/movies">
+                Фильмы
+            </a>
+
+            <a
+                routerLink="/collections">
+                Подборки
+            </a>
+
+            @if
+            (authService.isAuthenticated())
+            {
+
+            <a routerLink="/profile">
+
+                Профиль
+
+            </a>
+
+            } @else {
+
+            <a routerLink="/login">
+
+                Вход
+
+            </a>
+
+            }
+
+        </nav>
+
+    </div>
+
+</header>

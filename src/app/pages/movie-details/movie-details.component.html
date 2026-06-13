@@ -1,0 +1,234 @@
+<app-header></app-header>
+
+<section class="movie-page">
+
+    <div class="container"
+        *ngIf="loading">
+
+        <h2 style="color:white">
+            Загрузка фильма...
+        </h2>
+
+    </div>
+
+    <div class="container movie-content"
+        *ngIf="!loading && movie">
+
+        <img [src]="movie.image"
+            [alt]="movie.title">
+
+        <div class="movie-data">
+
+            <span>
+                {{ movie.genre }} •
+                {{ movie.year }}
+            </span>
+
+
+            <h1>
+                {{ movie.title }}
+            </h1>
+
+            <p class="rating">
+                ⭐
+                {{ averageRating || 'Нет оценок' }}
+            </p>
+
+            <p class="description">
+                {{ movie.description }}
+            </p>
+
+            <div class="movie-actions">
+
+                <button
+                    class="favorite-btn"
+                    (click)="toggleFavorite()">
+
+                    <span
+                        [class.active]="isFavoriteState">
+                        ♥
+                    </span>
+
+                    В избранное
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="reviews-section"
+    *ngIf="movie">
+
+    <div class="container">
+
+        <h2>
+            Рецензии
+        </h2>
+
+        <div class="review-form"
+            *ngIf="!userReview">
+
+            <h3>
+                Оставить рецензию
+            </h3>
+
+            <select
+                [(ngModel)]="reviewRating">
+
+                <option
+                    *ngFor="let num of [1,2,3,4,5,6,7,8,9,10]"
+                    [value]="num">
+
+                    {{ num }} / 10
+
+                </option>
+
+            </select>
+
+            <textarea
+                [(ngModel)]="reviewText"
+                placeholder="Ваш отзыв..."></textarea>
+
+            <button
+                (click)="addReview()">
+
+                Опубликовать
+
+            </button>
+
+        </div>
+
+        <div class="already-reviewed"
+            *ngIf="userReview">
+
+            <p>
+                Вы уже оставили отзыв на
+                этот фильм
+            </p>
+
+        </div>
+
+        <div class=" reviews-list">
+
+            <div class="review-card"
+                *ngFor="let review of reviews"
+                [ngClass]="getReviewClass(review.rating)">
+
+                <div
+                    class="review-header">
+
+                    <h3>
+                        {{ review.username }}
+                    </h3>
+
+                    <span>
+                        {{ review.rating }}/10
+                    </span>
+
+                </div>
+
+                <p class="review-date">
+
+                    {{ review.createdAt }}
+
+                </p>
+
+                <p class="review-text">
+
+                    {{ review.text }}
+
+                </p>
+
+                <!-- ЛАЙКИ / ДИЗЛАЙКИ -->
+
+                <div
+                    class="review-actions">
+
+                    <button
+                        class="like-btn"
+                        (click)="likeReview(review)">
+
+                        👍
+                        {{ review.likes }}
+
+                    </button>
+
+                    <button
+                        class="dislike-btn"
+                        (click)="dislikeReview(review)">
+
+                        👎
+                        {{ review.dislikes }}
+
+                    </button>
+
+                    <!-- УДАЛЕНИЕ СВОЕГО ОТЗЫВА -->
+
+                    <button *ngIf="
+authService.currentUser?.id
+==
+review.userId
+    " class="delete-btn"
+                        (click)="deleteMyReview(review.id!)">
+
+                        Удалить отзыв
+
+                    </button>
+
+                </div>
+
+                <!-- КОММЕНТАРИИ -->
+
+                <div
+                    class="
+                        comments-block">
+
+                    <div class="comment"
+                        *ngFor="
+                    let comment
+                    of review.comments
+                ">
+
+                        <strong>
+                            {{ comment.username }}
+                        </strong>
+
+                        <p>
+                            {{ comment.text }}
+                        </p>
+
+                    </div>
+
+                    <div
+                        class="comment-form">
+
+                        <textarea
+                            [(ngModel)]="commentText"
+                            placeholder="Написать комментарий">
+                </textarea>
+
+                        <button
+                            (click)="addComment(review)">
+
+                            Отправить
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<app-footer></app-footer>

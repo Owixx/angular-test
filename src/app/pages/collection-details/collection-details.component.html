@@ -1,0 +1,38 @@
+<app-header></app-header>
+
+<section class="collection-page">
+
+    <div class="container">
+
+        <h1>{{ collection?.title }}</h1>
+
+        <p>{{ collection?.description }}
+        </p>
+
+        <div class="movies-grid">
+
+            <div class="movie-card"
+                *ngFor="let movie of movies">
+
+                <img
+                    [src]="movie.image" />
+
+                <h3>{{ movie.title }}
+                </h3>
+
+                <p>{{ movie.genre }}</p>
+
+                <a
+                    [routerLink]="['/movie', movie.id]">
+                    Подробнее
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<app-footer></app-footer>

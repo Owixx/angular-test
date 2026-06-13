@@ -1,0 +1,101 @@
+.collections-page {
+  padding: 60px 0 80px;
+}
+
+.page-header {
+  margin-bottom: 48px;
+}
+
+.page-header h1 {
+  font-size: 48px;
+
+  margin-bottom: 14px;
+}
+
+.page-header p {
+  color: #b3b3b3;
+
+  font-size: 17px;
+
+  line-height: 1.7;
+}
+
+.collections-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(auto-fill, minmax(320px, 1fr));
+
+  gap: 28px;
+}
+
+.collection-card {
+  background: #1c1c1c;
+
+  border-radius: 16px;
+
+  overflow: hidden;
+
+  border: 1px solid #252525;
+
+  transition: 0.2s ease;
+}
+
+.collection-card:hover {
+  transform: translateY(-4px);
+
+  border-color: #e50914;
+}
+
+.collection-image {
+  height: 220px;
+
+  background:
+    linear-gradient(
+      to top,
+      rgba(0,0,0,0.7),
+      rgba(0,0,0,0.2)
+    ),
+    url('https://picsum.photos/500/300');
+
+  background-size: cover;
+  background-position: center;
+}
+
+.collection-content {
+  padding: 24px;
+}
+
+.collection-content h3 {
+  font-size: 24px;
+
+  margin-bottom: 14px;
+}
+
+.collection-content p {
+  color: #b3b3b3;
+
+  line-height: 1.7;
+
+  margin-bottom: 24px;
+}
+
+.collection-content button {
+  width: 100%;
+
+  background: #e50914;
+
+  color: white;
+
+  padding: 14px;
+
+  border-radius: 10px;
+
+  cursor: pointer;
+
+  transition: 0.2s ease;
+}
+
+.collection-content button:hover {
+  opacity: 0.9;
+}

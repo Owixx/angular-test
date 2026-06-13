@@ -1,0 +1,156 @@
+<app-header></app-header>
+
+<section class="collections-page">
+
+    <div class="container">
+
+        <div class="page-header">
+
+            <h1>
+                Подборки фильмов
+            </h1>
+
+            <p>
+                Готовые коллекции
+                фильмов и сериалов
+                по жанрам и настроению.
+            </p>
+
+        </div>
+
+        <div class="collections-grid">
+
+            <div
+                class="collection-card">
+
+                <div
+                    class="collection-image">
+                </div>
+
+                <div
+                    class="collection-content">
+
+                    <h3>
+                        Лучшие Sci-Fi
+                        фильмы
+                    </h3>
+
+                    <p>
+                        Космические
+                        путешествия,
+                        технологии
+                        будущего
+                        и научная
+                        фантастика.
+                    </p>
+
+                    <button
+                        [routerLink]="['/collection', 1]">
+                        Смотреть
+                        подборку
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div
+                class="collection-card">
+
+                <div
+                    class="collection-image">
+                </div>
+
+                <div
+                    class="collection-content">
+
+                    <h3>
+                        Психологические
+                        триллеры
+                    </h3>
+
+                    <p>
+                        Атмосферные
+                        фильмы
+                        с напряжённым
+                        сюжетом.
+                    </p>
+
+                    <button
+                        [routerLink]="['/collection', 2]">
+                        Смотреть
+                        подборку
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div
+                class="collection-card">
+
+                <div
+                    class="collection-image">
+                </div>
+
+                <div
+                    class="collection-content">
+
+                    <h3>
+                        Сериалы Netflix
+                    </h3>
+
+                    <p>
+                        Самые популярные
+                        сериалы
+                        последних лет.
+                    </p>
+
+                    <button
+                        [routerLink]="['/collection', 3]">
+                        Смотреть
+                        подборку
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div
+                class="collection-card">
+
+                <div
+                    class="collection-image">
+                </div>
+
+                <div
+                    class="collection-content">
+
+                    <h3>
+                        Фильмы Marvel
+                    </h3>
+
+                    <p>
+                        Супергеройские
+                        фильмы
+                        киновселенной
+                        Marvel.
+                    </p>
+
+                    <button
+                        [routerLink]="['/collection', 4]">
+                        Смотреть
+                        подборку
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<app-footer></app-footer>

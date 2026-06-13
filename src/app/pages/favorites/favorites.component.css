@@ -1,0 +1,19 @@
+.favorites-page {
+  padding: 60px 0 80px;
+}
+
+.page-header {
+  margin-bottom: 40px;
+}
+
+.page-header h1 {
+  font-size: 46px;
+
+  margin-bottom: 12px;
+}
+
+.page-header p {
+  color: #b3b3b3;
+
+  font-size: 17px;
+}
